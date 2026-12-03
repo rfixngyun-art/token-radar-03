@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token launch values, fitted and blind-tested</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Token Radar</h1>
+    <p class="sub">Every pre-token protocol, ranked by expected launch value. Fitted value &times; fitted launch odds. Both halves fitted on this snapshot's own traded protocols, and every term kept only after two blind tests.</p>
+  </div>
+  <div class="strip" id="strip">Loading&hellip;</div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="board" class="on">Board</button>
+  <button data-view="ledger">Ledger (758)</button>
+  <button data-view="live">Live tokens</button>
+  <button data-view="method">Method &amp; fit report</button>
+</nav>
+
+<section class="kpis" id="kpis"></section>
+
+<section class="how" id="how">
+  <h2>How this radar is built</h2>
+  <ol>
+    <li><b>Coverage.</b> All 758 protocols in the snapshot are accounted for: 198 ranked, the rest set aside as derivatives or already trading. The 40-protocol watchlist is the floor, never the ceiling.</li>
+    <li><b>Value.</b> Fitted value comes from a size curve through the 128 traded tokens — log market cap on log TVL, with one bend. Blind miss <span class="num" data-bind="loo"></span> leave-one-out, <span class="num" data-bind="wf"></span> walk-forward, against the starter's flat multiple at <span class="num" data-bind="sloo"></span> and <span class="num" data-bind="swf"></span>.</li>
+    <li><b>Odds.</b> Launch odds come from a logistic model on 442 genuine protocols: age, 7-day growth, category, chains, and age-by-growth. Held-out Brier <span class="num" data-bind="brier"></span> against a base-rate <span class="num" data-bind="bbase"></span>.</li>
+    <li><b>Expected value.</b> Rank = fitted value &times; launch odds. Each row carries a rank range from 200 bootstrap refits, so the board says how sure it is.</li>
+    <li><b>Farm plans.</b> Every row has a ten-step plan with gas, time and transactions, netted to a farm / thin / skip verdict against time at $15 an hour and a 4.5% T-bill.</li>
+  </ol>
+</section>
+
+<section class="controls" id="controls">
+  <input id="q" type="search" placeholder="Search name or slug&hellip;" autocomplete="off">
+  <select id="fcat" aria-label="Category"><option value="">All categories</option></select>
+  <select id="fverdict" aria-label="Verdict">
+    <option value="">All verdicts</option>
+    <option value="farm">farm</option>
+    <option value="thin">thin</option>
+    <option value="skip">skip</option>
+  </select>
+  <select id="fchain" aria-label="Chain"><option value="">All chains</option></select>
+  <select id="sort" aria-label="Sort by">
+    <option value="expected">Sort: expected value</option>
+    <option value="fitted">Sort: fitted value</option>
+    <option value="odds">Sort: launch odds</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="age">Sort: age</option>
+    <option value="net">Sort: farm net</option>
+  </select>
+  <button id="csv" type="button">Download CSV</button>
+  <button id="compareBtn" type="button" disabled>Compare (0)</button>
+</section>
+
+<main id="main">
+  <div id="boardWrap"></div>
+  <div id="detailWrap" hidden></div>
+  <div id="ledgerWrap" hidden></div>
+  <div id="liveWrap" hidden></div>
+  <div id="methodWrap" hidden></div>
+  <div id="compareWrap" hidden></div>
+</main>
+
+<footer class="foot">
+  <p>Built from the sealed snapshot alone. No network, no live prices, no hardcoded names: every number on this page is computed from the snapshot by the program that wrote it. Say a protocol records no token, never that it has none — a DefiLlama record is not proof.</p>
+  <p id="footMeta"></p>
+</footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
